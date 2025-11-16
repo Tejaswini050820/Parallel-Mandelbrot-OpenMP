@@ -1,0 +1,4 @@
+mandelbrot.exe 
+mandelbrot_parallel.obj 
+mandelbrot_parallel.ppm 
+*.pdb 

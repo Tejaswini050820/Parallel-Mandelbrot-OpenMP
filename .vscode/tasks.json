@@ -1,0 +1,28 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build_parallel_mandelbrot",
+            "type": "shell",
+            // Command to run the MSVC compiler
+            "command": "cl.exe", 
+            "args": [
+                "/openmp", // CRITICAL: Enables parallel processing
+                "/EHsc",
+                "/O2",
+                "/Fe:",
+                "mandelbrot.exe",
+                "mandelbrot_parallel.cpp"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}
