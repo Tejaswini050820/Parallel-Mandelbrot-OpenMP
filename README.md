@@ -1,24 +1,44 @@
 
+-----
 
-## 💻 Parallel Fractal Generator (Mandelbrot)
+# 🚀 Parallel Fractal Generator (Mandelbrot) with Thread Visualization
 
-This project implements a parallelized algorithm (using **OpenMP**) to generate the Mandelbrot set. The workflow automates the entire process: executing the C++ code, measuring performance, converting the image output, and displaying the results in a web browser.
+This project demonstrates superior performance by using **OpenMP** to parallelize the generation of the Mandelbrot Set. Our unique contribution is the **Thread Execution Map**, which visually proves the successful distribution of work across multiple CPU cores.
+
+-----
+
+## 🔬 Technical Contribution: Visual Proof of Parallelism
+
+The standard parallel Mandelbrot generator only measures speed. This project goes further:
+
+  * **Decomposition:** The `#pragma omp parallel for` directive splits the image rows among available threads.
+  * **Thread Mapping:** The C++ code uses `omp_get_thread_num()` to record the ID of the thread responsible for calculating each pixel.
+  * **Visualization:** This thread ID is mapped to a distinct color (Red=Thread 0, Green=Thread 1, etc.) to create the **Thread Map** image. The visible colored stripes confirm that the work was successfully divided and executed concurrently.
 
 -----
 
 ## 🛠️ Prerequisites
 
-To successfully execute this project pipeline, ensure the following software is installed and configured on your system:
+To successfully execute this project pipeline:
 
-1.  **C++ Compiler:** A compiler that supports parallel programming with **OpenMP** (e.g., GCC, MSVC, Clang). The compiled executable (`mandelbrot.exe`) must be present in the project root.
-2.  **Visual Studio Code (VS Code):** Used for code editing and environment configuration.
-3.  **ImageMagick (v7+):** This tool must be installed and added to your system's **PATH** environment variable. The `run_app.cmd` script requires the **`magick`** command to convert the raw C++ `.ppm` output into a web-friendly `.png` image.
+1.  **C++ Compiler:** **MSVC** (Microsoft Visual C++) is used with the `/openmp` flag.
+2.  **Visual Studio Code (VS Code):** Used for code editing.
+3.  **ImageMagick (v7+):** Installed and in your system's PATH. Used for converting the raw `.ppm` output into web-friendly `.png` images.
+
+-----
+
+## 📁 Project Structure
+
+All execution is managed from the `.vscode` subdirectory:
+
+  * **`PC project/` (Root Directory)**: Contains `mandelbrot.exe`, `index.html`, and the image outputs (`fractal.png`, `threadmap.png`).
+  * **`PC project/.vscode/`**: Contains the execution script and configurations.
 
 -----
 
 ## 🚀 Execution Instructions (The Full Pipeline)
 
-The entire project workflow is managed by the `run_app.cmd` batch script.
+Execute the full pipeline, which generates both the fractal and the thread map, converts the images, and launches the web application.
 
 ### 1\. Navigate to the Script Folder
 
@@ -30,36 +50,15 @@ cd "C:\Users\Tejaswini S\OneDrive\PC project\.vscode"
 
 ### 2\. Run the Pipeline Script
 
-Execute the script using the Command Interpreter (`cmd /c`) to ensure the batch script runs reliably:
+Execute the script using the Command Interpreter:
 
 ```bash
 cmd /c run_app.cmd
 ```
 
-### 3\. Key Interaction Points
+### 3\. Key Demonstration Points
 
-The Command Prompt window will guide you through the process, pausing for user input:
-
-| Step | Status in Command Prompt | Required User Action |
-| :--- | :--- | :--- |
-| **C++ Execution** | Displays `Rendering complete...` and **`Press any key to continue . . .`** (First Pause) | **Press Enter (or any key).** This confirms the successful parallel execution and triggers the image conversion. |
-| **Final Display** | The script executes ImageMagick, opens the browser, and then pauses at the end. | **Review the output** in the newly opened web browser, then press **Enter** in the Command Prompt to close it. |
-
-### 📊 Expected Output
-
-The web browser will open `index.html` and display the generated Mandelbrot image, along with the performance metrics, including the total **Execution Time** and the achieved **Speedup** of the parallel engine.
+  * **Pause 1 (C++ Execution):** When the Command Prompt pauses, note the low **Execution Time** (proving the speedup). Press **Enter** to proceed.
+  * **Final Output:** The browser will open, displaying both the **Mandelbrot Image** and the **Thread Execution Map** (the visual proof).
 
 -----
-
-## 📁 Project Structure
-
-The project files are organized to facilitate the automated execution script:
-
-  * **`PC project/` (Root Directory)**
-      * `mandelbrot.exe` (The compiled application)
-      * `mandelbrot_parallel.cpp` (Source code)
-      * `index.html` (Web page for displaying results)
-      * `mandelbrot_parallel.ppm` / `.png` (Image outputs)
-  * **`PC project/.vscode/`**
-      * `run_app.cmd` (The execution script containing all the logic)
-      * `tasks.json`, `settings.json` (VS Code configuration files)

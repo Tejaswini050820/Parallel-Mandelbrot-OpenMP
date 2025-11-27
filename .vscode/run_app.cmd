@@ -1,29 +1,25 @@
 @echo off
-pushd ..
+setlocal
 
-REM Run C++ program (we know this works and pauses)
-echo Running parallel C++ engine...
-mandelbrot.exe
-pause 
+echo Working directory: %CD%\..
 
-REM --- CHECK FOR OUTPUT FILE BEFORE CONVERSION ---
-if not exist mandelbrot_parallel.ppm (
-    echo ERROR: C++ program did not produce mandelbrot_parallel.ppm
-    echo Check the C++ code or the permissions for file writing.
-    pause
-    popd
-    exit /b 1
+cd ..
+
+echo Compiling...
+
+cl /openmp /O2 mandelbrot_parallel.cpp /Fe:mandelbrot.exe
+if errorlevel 1 (
+    echo Compilation failed!
+    exit /b
 )
 
-REM 3. Convert the PPM output to PNG
-echo Converting PPM to PNG using ImageMagick...
-magick mandelbrot_parallel.ppm mandelbrot_parallel.png
+echo Running program...
+mandelbrot.exe
 
-REM 4. Open the web interface
-echo Opening web application...
+echo Converting PPM to PNG...
+
+magick mandelbrot.ppm mandelbrot.png
+magick threadmap.ppm threadmap.png
+
+echo Done. Opening webpage...
 start index.html
-
-popd
-
-echo "--- Execution Complete ---"
-pause
